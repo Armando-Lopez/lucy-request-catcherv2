@@ -1,42 +1,21 @@
 <script lang="ts">
-  import svelteLogo from '../../assets/svelte.svg'
-  import Counter from '../../lib/Counter.svelte'
+  import Tabs from "@/lib/Tabs.svelte";
+  import About from "@/modules/about/About.svelte";
+
+  const tabs = [
+    { id: "tab1", label: "Telaraña" },
+    { id: "tab2", label: "Nuevo/Editar" },
+    { id: "tab3", label: "Espiar peticiones" },
+    { id: "tab4", label: "Opciones" },
+    { id: "tab5", label: "Acerca", content: About },
+  ];
 </script>
 
-<main>
-  <div>
-    <a href="https://wxt.dev" target="_blank" rel="noreferrer">
-      <img src="/wxt.svg" class="logo" alt="WXT Logo" />
-    </a>
-    <a href="https://svelte.dev" target="_blank" rel="noreferrer">
-      <img src={svelteLogo} class="logo svelte" alt="Svelte Logo" />
-    </a>
-  </div>
-  <h1>WXT + Svelte</h1>
+<div class="px-4 flex">
+  <h1 class="mb-5 text-2xl text-purple-800 font-bold">
+    Lucy - Request catcher
+  </h1>
+  <span class="ml-auto text-5xl rotate-180">🕷️</span>
+</div>
 
-  <div class="card">
-    <Counter />
-  </div>
-
-  <p class="read-the-docs">
-    Click on the WXT and Svelte logos to learn more
-  </p>
-</main>
-
-<style>
-  .logo {
-    height: 6em;
-    padding: 1.5em;
-    will-change: filter;
-    transition: filter 300ms;
-  }
-  .logo:hover {
-    filter: drop-shadow(0 0 2em #54bc4ae0);
-  }
-  .logo.svelte:hover {
-    filter: drop-shadow(0 0 2em #ff3e00aa);
-  }
-  .read-the-docs {
-    color: #888;
-  }
-</style>
+<Tabs {tabs} defaultTab="tab1" />
